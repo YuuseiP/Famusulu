@@ -1,0 +1,37 @@
+# Environments, caches, build output
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+dist/
+
+# Local settings, logs, recordings, game saves
+gesture/famugesture.yaml
+*.log
+*.jsonl
+*.sav
+backup/
+.env
+.env.*
+.claude/
+settings.local.json
+.agentdocs.git/
+
+# Private planning notes
+PLAN.md
+
+# Third-party tools and what they export from the game (see research/README.md)
+tools/FModel/
+tools/cue4parse/
+tools/bpdump/lib/
+research/assets/
+research/match-shots/
+research/glove-sync/
+research/pak_files.txt
+research/toc_files.txt
+/pak_files.txt
+/toc_files.txt
+
+# Superseded by install/ue4ss-payload/
+install/UE4SS-settings.ini
+install/ue4ss-installed-files.txt

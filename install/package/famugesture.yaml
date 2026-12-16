@@ -1,0 +1,12 @@
+# FamuGesture 设置。用记事本改，保存后重新双击 start.cmd 生效。
+# 冒号后面要留一个空格。想微调手势灵敏度，把 app\famugesture.example.yaml 里对应的行抄过来再改。
+
+# 用哪个摄像头：0 是第一个，有多个时试 1、2
+camera_index: 0
+
+# 摄像头分辨率。画面卡、跟手慢时改成 640 和 480
+width: 1280
+height: 720
+
+# 左右手反了就改成 true
+swap_hands: false

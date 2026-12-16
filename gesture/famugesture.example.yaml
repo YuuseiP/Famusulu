@@ -1,0 +1,67 @@
+# Copy to famugesture.yaml (next to the program) and change only what you need.
+# Distances are in palm lengths (wrist to middle-finger knuckle), so they do not depend on distance to the camera.
+#
+# The gestures copy the player's gloves in a match:
+#   snap (打响指)  = accept: 就是它了 / 接受 / 对决 / 弃牌
+#   wag  (摇食指)  = refuse: 更改, back
+#   card screens: open left palm = aim at a card, close it into a fist = use / mark it
+#   glass screen: open right palm = aim at a glass, close it into a fist = take it
+# Elsewhere an open, raised or relaxed hand never does anything.
+
+camera_index: 0
+width: 1280                # capture size; 640 x 480 is lighter but gives the finger model fewer pixels
+height: 720
+swap_hands: false          # true if the preview labels your left hand as 右手 (e.g. a camera that mirrors by itself)
+
+# Finger glitch guard: when fingers are hidden the model guesses and a finger can twitch between poses.
+# A finger that moves faster than this, or whose bones suddenly change length, keeps its last shape briefly.
+guard_enabled: true
+guard_max_speed: 2.0       # metres per second; lower = steadier but quick finger moves arrive a bit later
+guard_bone_tolerance: 0.35
+guard_max_hold_s: 0.2      # longest hold; a change that lasts longer is real
+
+# Snap: thumb pressed on the middle fingertip (the preview shows 响指就绪), then flick the middle finger into the palm
+snap_ready_dist: 0.5       # larger = the thumb may be further from the middle fingertip while loading
+snap_ready_reach: 1.0
+snap_release_dist: 0.45
+snap_release_reach: 1.1
+snap_window_s: 0.5         # the flick must come this soon after the loaded pose
+
+# Wag: index finger up, other fingers curled, wag left-right-left
+wag_min_swing: 0.5         # larger = need a wider wag (palm widths per sweep)
+wag_max_leg_s: 0.6         # each sweep at most this long
+wag_settle_s: 0.3          # hold the pointing finger still this long first; raising the hand never counts
+wag_min_reversals: 2       # changes of direction needed
+
+# Grab: close the hand into a fist from any state (palm facing any way).
+# Judged on the mean bend of the four fingers, degrees: flat palm ~10, holding a glass ~110, tight fist ~170.
+grab_open_max_curl: 70        # overlay label "open" = mean bend at most this
+grab_close_min_curl: 100      # glass screen: "closed" = mean bend at least this (smaller = a looser grip counts) ...
+grab_close_min_bend: 70       # ... and every finger at least this
+card_grab_open_max_curl: 45   # card / discard screens: overlay label "open"
+card_grab_close_min_curl: 130 # card / discard screens: a real fist
+card_grab_close_min_bend: 100
+grab_other_hand_quiet_s: 0.6  # no grab while the other hand is snapping
+aim_max_curl: 90              # card / glass screens: the hand moves the pick while its mean bend is below this
+
+cooldown_s: 0.6            # pause after each action
+
+# Match screens (needs the in-game mod)
+mod_key_delay_s: 0.12      # wait after moving the focus before pressing confirm
+glass_aim_hand: Right      # this hand's position (left / centre / right third) picks the glass, any pose but closed
+glass_aim_range: [0.5, 0.95]   # right half of the camera frame (0 = left edge, 1 = right edge), split into thirds
+card_aim_hand: Left        # this hand's position picks the trick card (one slot per card in hand), any pose but closed
+card_aim_range: [0.05, 0.5]    # left half of the camera frame, split into the card slots
+aim_hysteresis: 0.04       # move this far past a border before the pick switches
+
+# Keys sent to the game window
+keys:
+  confirm: SPACE
+  back: TAB
+  up: W
+  down: S
+  left: A
+  right: D
+  tab_next: E
+  tab_prev: Q
+  menu: ESCAPE

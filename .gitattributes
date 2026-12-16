@@ -1,0 +1,7 @@
+* text=auto
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.task binary
+# Shipped byte for byte
+install/ue4ss-payload/** -text
+install/package/* text eol=crlf
