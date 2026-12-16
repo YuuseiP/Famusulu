@@ -55,7 +55,7 @@ Get-ChildItem $base -File -Filter 'LICENSE*' | ForEach-Object { Copy-Item $_ (Jo
 # 5. Zip, checksum, release notes
 [IO.Compression.ZipFile]::CreateFromDirectory($out, $zip, 'Optimal', $true)
 $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
-"$hash  $(Split-Path -Leaf $zip)" | Set-Content "$zip.sha256"
+"$hash  $(Split-Path -Leaf $zip)`n" | Set-Content -NoNewline "$zip.sha256"
 $notes = [IO.File]::ReadAllText((Join-Path $Root 'install\release-notes.md'))
 $notes = $notes.Replace('{zip}', (Split-Path -Leaf $zip)).Replace('{size}', [math]::Round((Get-Item $zip).Length / 1MB)).Replace('{sha256}', $hash)
 [IO.File]::WriteAllText((Join-Path $Dist 'release-notes.md'), $notes)
